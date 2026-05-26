@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Arvind Sharma | Neurosurgeon Portal</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind Config for Custom Brand Colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        primary: '#0369a1', // Sky 700
+                        secondary: '#0f172a', // Slate 900
+                        accent: '#38bdf8', // Sky 400
+                        surface: '#f8fafc',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Smooth scrolling and transitions */
+        html { scroll-behavior: smooth; }
+        .view-section { display: none; opacity: 0; transition: opacity 0.3s ease-in-out; }
+        .view-section.active:not(.flex) { display: block; opacity: 1; }
+        .view-section.active.flex { display: flex; opacity: 1; }
+        .glass-panel { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); }
+        
+        /* Custom Scrollbar for dashboards */
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f1f1; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="bg-surface text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Navigation -->
+    <header class="bg-white/95 backdrop-blur-sm shadow-sm sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="window.location.hash='#home'">
+                    <i class="ph-fill ph-brain text-primary text-4xl mr-2"></i>
+                    <div>
+                        <h1 class="font-serif font-bold text-xl text-secondary leading-tight">Dr. Arvind Sharma</h1>
+                        <p class="text-xs text-slate-500 font-medium">M.Ch. Neurosurgery</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <nav id="desktop-nav" class="hidden md:flex space-x-8 items-center">
+                    <a href="#home" class="nav-link text-slate-600 hover:text-primary font-medium transition">Home</a>
+                    <a href="#about" class="nav-link text-slate-600 hover:text-primary font-medium transition">About</a>
+                    <a href="#patient-login" class="text-primary font-medium hover:text-primary/80 transition flex items-center gap-1"><i class="ph ph-user"></i> Patient Login</a>
+                    <a href="#doctor-login" class="bg-secondary text-white px-5 py-2.5 rounded-full font-medium hover:bg-slate-800 transition shadow-md flex items-center gap-2">
+                        <i class="ph ph-stethoscope"></i> Doctor Portal
+                    </a>
+                </nav>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-slate-600 hover:text-primary focus:outline-none p-2">
+                        <i class="ph ph-list text-3xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 absolute w-full shadow-lg">
+            <div class="px-4 pt-2 pb-6 space-y-2 flex flex-col">
+                <a href="#home" class="block px-3 py-3 rounded-md text-base font-medium text-slate-700 hover:bg-slate-50">Home</a>
+                <a href="#about" class="block px-3 py-3 rounded-md text-base font-medium text-slate-700 hover:bg-slate-50">About</a>
+                <a href="#patient-login" class="block px-3 py-3 rounded-md text-base font-medium text-primary hover:bg-slate-50">Patient Login</a>
+                <a href="#doctor-login" class="block px-3 py-3 rounded-md text-base font-medium bg-secondary text-white text-center mt-4">Doctor Portal</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area (SPA Views) -->
+    <main class="flex-grow">
+
+        <!-- ========================================== -->
+        <!-- VIEW: HOME (PUBLIC PORTFOLIO)              -->
+        <!-- ========================================== -->
+        <section id="view-home" class="view-section active">
+            <!-- Hero Section -->
+            <div class="relative bg-slate-900 text-white overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=2000&q=80" alt="Hospital Operating Room" class="absolute inset-0 w-full h-full object-cover opacity-20 mix-blend-overlay">
+                <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32 flex flex-col md:flex-row items-center">
+                    <div class="md:w-3/5 md:pr-12 z-10">
+                        <span class="text-accent font-semibold tracking-wider uppercase text-sm mb-4 block">Advanced Neurosurgical Care</span>
+                        <h2 class="font-serif text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">Precision. Expertise. Compassion.</h2>
+                        <p class="text-lg md:text-xl text-slate-300 mb-10 max-w-2xl">Specializing in minimally invasive brain and spine surgeries, providing world-class neurological care to restore your quality of life.</p>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <a href="#patient-login" class="bg-primary hover:bg-sky-600 text-white px-8 py-4 rounded-full font-semibold text-lg transition text-center shadow-lg shadow-primary/30">Book Appointment</a>
+                            <a href="#about" class="bg-white/10 hover:bg-white/20 border border-white/20 backdrop-blur-md text-white px-8 py-4 rounded-full font-semibold text-lg transition text-center">Learn More</a>
+                        </div>
+                    </div>
+                    <div class="md:w-2/5 mt-12 md:mt-0 z-10 hidden md:block">
+                        <div class="relative">
+                            <div class="absolute inset-0 bg-primary rounded-full blur-3xl opacity-20 transform -translate-x-4 translate-y-4"></div>
+                            <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=800&q=80" alt="Dr. Arvind Sharma" class="rounded-2xl shadow-2xl relative z-10 border-4 border-white/10">
+                            <!-- Floating Badge -->
+                            <div class="absolute -bottom-6 -left-6 bg-white text-slate-800 p-4 rounded-xl shadow-xl z-20 flex items-center gap-4">
+                                <div class="bg-emerald-100 p-3 rounded-full text-emerald-600">
+                                    <i class="ph-fill ph-certificate text-2xl"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-slate-500 font-medium">Experience</p>
+                                    <p class="font-bold text-xl">15+ Years</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Specialties Section -->
+            <div class="py-20 bg-white" id="specialties">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-3xl mx-auto mb-16">
+                        <h3 class="text-primary font-semibold tracking-wide uppercase mb-2">Areas of Expertise</h3>
+                        <h2 class="font-serif text-3xl md:text-4xl font-bold text-secondary mb-4">Comprehensive Neurological Services</h2>
+                        <p class="text-slate-600">Utilizing state-of-the-art technology to treat complex conditions of the brain, spine, and peripheral nervous system.</p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- Card 1 -->
+                        <div class="p-8 rounded-2xl bg-surface border border-slate-100 hover:shadow-xl transition group">
+                            <div class="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center text-primary mb-6 group-hover:bg-primary group-hover:text-white transition">
+                                <i class="ph ph-brain text-3xl"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-secondary mb-3">Brain Tumors</h4>
+                            <p class="text-slate-600 leading-relaxed">Advanced neuro-oncology techniques including awake craniotomy and endoscopic skull base surgery.</p>
+                        </div>
+                        <!-- Card 2 -->
+                        <div class="p-8 rounded-2xl bg-surface border border-slate-100 hover:shadow-xl transition group">
+                            <div class="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center text-primary mb-6 group-hover:bg-primary group-hover:text-white transition">
+                                <i class="ph ph-activity text-3xl"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-secondary mb-3">Spinal Disorders</h4>
+                            <p class="text-slate-600 leading-relaxed">Minimally invasive spine surgery for herniated discs, spinal stenosis, and complex spinal deformities.</p>
+                        </div>
+                        <!-- Card 3 -->
+                        <div class="p-8 rounded-2xl bg-surface border border-slate-100 hover:shadow-xl transition group">
+                            <div class="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center text-primary mb-6 group-hover:bg-primary group-hover:text-white transition">
+                                <i class="ph ph-first-aid text-3xl"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-secondary mb-3">Neurotrauma</h4>
+                            <p class="text-slate-600 leading-relaxed">Emergency surgical intervention and critical care for traumatic brain and spinal cord injuries.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Qualifications & Awards Section -->
+            <div class="py-20 bg-slate-50 border-t border-slate-100" id="qualifications">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                        <!-- Education -->
+                        <div>
+                            <h3 class="text-2xl font-serif font-bold text-secondary mb-8 flex items-center gap-3"><i class="ph-fill ph-graduation-cap text-primary text-3xl"></i> Education & Degrees</h3>
+                            <div class="space-y-6">
+                                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex gap-4">
+                                    <div class="w-12 h-12 bg-primary/10 text-primary rounded-full flex items-center justify-center flex-shrink-0 font-bold text-lg">01</div>
+                                    <div>
+                                        <h4 class="text-lg font-bold text-secondary">M.Ch. in Neurosurgery</h4>
+                                        <p class="text-primary font-medium text-sm mb-2">All India Institute of Medical Sciences (AIIMS), New Delhi</p>
+                                        <p class="text-slate-600 text-sm">Specialized training in advanced microsurgery, neuro-oncology, and complex spinal procedures.</p>
+                                    </div>
+                                </div>
+                                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex gap-4">
+                                    <div class="w-12 h-12 bg-primary/10 text-primary rounded-full flex items-center justify-center flex-shrink-0 font-bold text-lg">02</div>
+                                    <div>
+                                        <h4 class="text-lg font-bold text-secondary">M.S. in General Surgery</h4>
+                                        <p class="text-primary font-medium text-sm mb-2">Post Graduate Institute of Medical Education and Research (PGIMER)</p>
+                                        <p class="text-slate-600 text-sm">Comprehensive surgical training with honors and gold medal for academic excellence.</p>
+                                    </div>
+                                </div>
+                                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex gap-4">
+                                    <div class="w-12 h-12 bg-primary/10 text-primary rounded-full flex items-center justify-center flex-shrink-0 font-bold text-lg">03</div>
+                                    <div>
+                                        <h4 class="text-lg font-bold text-secondary">M.B.B.S.</h4>
+                                        <p class="text-primary font-medium text-sm mb-2">King George's Medical University (KGMU)</p>
+                                        <p class="text-slate-600 text-sm">Foundation in medical sciences, graduated at the top 5% of the class.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Awards -->
+                        <div>
+                            <h3 class="text-2xl font-serif font-bold text-secondary mb-8 flex items-center gap-3"><i class="ph-fill ph-trophy text-amber-500 text-3xl"></i> Awards & Recognitions</h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 text-center hover:-translate-y-1 transition duration-300">
+                                    <i class="ph-fill ph-medal text-4xl text-amber-500 mb-3 mx-auto"></i>
+                                    <h4 class="font-bold text-secondary mb-1">Best Surgeon Award</h4>
+                                    <p class="text-xs text-slate-500">National Medical Association, 2023</p>
+                                </div>
+                                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 text-center hover:-translate-y-1 transition duration-300">
+                                    <i class="ph-fill ph-star text-4xl text-amber-500 mb-3 mx-auto"></i>
+                                    <h4 class="font-bold text-secondary mb-1">Excellence in Research</h4>
+                                    <p class="text-xs text-slate-500">Asian Neurological Society, 2021</p>
+                                </div>
+                                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 text-center hover:-translate-y-1 transition duration-300">
+                                    <i class="ph-fill ph-certificate text-4xl text-amber-500 mb-3 mx-auto"></i>
+                                    <h4 class="font-bold text-secondary mb-1">Fellowship</h4>
+                                    <p class="text-xs text-slate-500">Royal College of Surgeons (FRCS)</p>
+                                </div>
+                                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 text-center hover:-translate-y-1 transition duration-300">
+                                    <i class="ph-fill ph-heartbeat text-4xl text-amber-500 mb-3 mx-auto"></i>
+                                    <h4 class="font-bold text-secondary mb-1">Patient Choice Award</h4>
+                                    <p class="text-xs text-slate-500">Global Health Review, 2020 & 2022</p>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-8 bg-primary/5 rounded-2xl p-6 border border-primary/10">
+                                <p class="italic text-slate-600 text-sm leading-relaxed">"Dr. Sharma's commitment to advancing neurosurgical techniques has earned him recognition both nationally and internationally. He continues to pioneer minimally invasive methods that drastically reduce recovery time."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer class="bg-secondary text-slate-300 py-12 border-t border-slate-800">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div>
+                        <div class="flex items-center mb-4">
+                            <i class="ph-fill ph-brain text-primary text-3xl mr-2"></i>
+                            <span class="font-serif font-bold text-xl text-white">Dr. Arvind Sharma</span>
+                        </div>
+                        <p class="text-sm">Dedicated to excellence in neurosurgical care, combining advanced technology with compassionate patient management.</p>
+                    </div>
+                    <div>
+                        <h4 class="text-white font-bold mb-4">Quick Links</h4>
+                        <ul class="space-y-2 text-sm">
+                            <li><a href="#home" class="hover:text-primary transition">Home</a></li>
+                            <li><a href="#patient-login" class="hover:text-primary transition">Book Appointment</a></li>
+                            <li><a href="#doctor-login" class="hover:text-primary transition">Doctor Portal</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-white font-bold mb-4">Contact Info</h4>
+                        <ul class="space-y-3 text-sm">
+                            <li class="flex items-start gap-3"><i class="ph ph-map-pin mt-1 text-primary"></i> 123 Health Avenue, Medical District, City, Country</li>
+                            <li class="flex items-center gap-3"><i class="ph ph-phone text-primary"></i> +91 98765 43210</li>
+                            <li class="flex items-center gap-3"><i class="ph ph-envelope text-primary"></i> contact@drsharma-neuro.com</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-8 border-t border-slate-800 text-sm text-center text-slate-500">
+                    &copy; 2026 Dr. Arvind Sharma. All rights reserved.
+                </div>
+            </footer>
+        </section>
+
+
+        <!-- ========================================== -->
+        <!-- VIEW: ABOUT                                -->
+        <!-- ========================================== -->
+        <section id="view-about" class="view-section">
+            <div class="bg-slate-50 min-h-[calc(100vh-80px-350px)] py-16 lg:py-24">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="bg-white rounded-3xl shadow-xl overflow-hidden border border-slate-100">
+                        <div class="grid grid-cols-1 lg:grid-cols-2">
+                            <div class="p-8 lg:p-16 flex flex-col justify-center">
+                                <h3 class="text-primary font-semibold tracking-wide uppercase mb-2">About The Surgeon</h3>
+                                <h2 class="font-serif text-3xl md:text-4xl font-bold text-secondary mb-6">Dr. Arvind Sharma</h2>
+                                <div class="prose prose-slate text-slate-600 space-y-4">
+                                    <p>With over 15 years of dedicated experience in the field of Neurosurgery, Dr. Arvind Sharma is renowned for his expertise in complex brain and spine surgeries. He is committed to providing compassionate, patient-centered care while utilizing the latest advancements in medical technology.</p>
+                                    <p>Dr. Sharma's philosophy revolves around a minimally invasive approach whenever possible, ensuring less pain, quicker recovery, and better overall outcomes for his patients. He works closely with a multidisciplinary team to tailor treatment plans specific to each individual's needs.</p>
+                                    <p>Apart from clinical practice, Dr. Sharma is highly active in academic research, having published over 40 peer-reviewed articles in international medical journals. He frequently speaks at global conferences and is passionate about mentoring the next generation of surgeons.</p>
+                                </div>
+                                <div class="mt-8 flex gap-4">
+                                    <a href="#patient-login" class="bg-primary hover:bg-sky-600 text-white px-6 py-3 rounded-full font-semibold transition text-center shadow-md">Book a Consultation</a>
+                                </div>
+                            </div>
+                            <div class="relative min-h-[400px] lg:min-h-full">
+                                <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=1000&q=80" alt="Dr. Arvind Sharma in Clinic" class="absolute inset-0 w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent flex items-end p-8 lg:p-12">
+                                    <blockquote class="text-white border-l-4 border-primary pl-4">
+                                        <p class="font-serif text-xl md:text-2xl font-medium mb-2">"Healing is a matter of time, but it is sometimes also a matter of opportunity."</p>
+                                        <footer class="text-slate-300 text-sm">— Dr. Arvind Sharma</footer>
+                                    </blockquote>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Reused Footer for About View -->
+            <footer class="bg-secondary text-slate-300 py-12 border-t border-slate-800">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div>
+                        <div class="flex items-center mb-4">
+                            <i class="ph-fill ph-brain text-primary text-3xl mr-2"></i>
+                            <span class="font-serif font-bold text-xl text-white">Dr. Arvind Sharma</span>
+                        </div>
+                        <p class="text-sm">Dedicated to excellence in neurosurgical care, combining advanced technology with compassionate patient management.</p>
+                    </div>
+                    <div>
+                        <h4 class="text-white font-bold mb-4">Quick Links</h4>
+                        <ul class="space-y-2 text-sm">
+                            <li><a href="#home" class="hover:text-primary transition">Home</a></li>
+                            <li><a href="#patient-login" class="hover:text-primary transition">Book Appointment</a></li>
+                            <li><a href="#doctor-login" class="hover:text-primary transition">Doctor Portal</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-white font-bold mb-4">Contact Info</h4>
+                        <ul class="space-y-3 text-sm">
+                            <li class="flex items-start gap-3"><i class="ph ph-map-pin mt-1 text-primary"></i> 123 Health Avenue, Medical District, City, Country</li>
+                            <li class="flex items-center gap-3"><i class="ph ph-phone text-primary"></i> +91 98765 43210</li>
+                            <li class="flex items-center gap-3"><i class="ph ph-envelope text-primary"></i> contact@drsharma-neuro.com</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-8 border-t border-slate-800 text-sm text-center text-slate-500">
+                    &copy; 2026 Dr. Arvind Sharma. All rights reserved.
+                </div>
+            </footer>
+        </section>
+
+
+        <!-- ========================================== -->
+        <!-- VIEW: PATIENT LOGIN                        -->
+        <!-- ========================================== -->
+        <section id="view-patient-login" class="view-section min-h-[calc(100vh-80px)] bg-slate-50 flex items-center justify-center p-4">
+            <div class="bg-white rounded-2xl shadow-xl w-full max-w-md overflow-hidden">
+                <div class="bg-primary p-6 text-center text-white">
+                    <i class="ph-fill ph-user-circle text-5xl mb-2"></i>
+                    <h2 class="text-2xl font-serif font-bold">Patient Portal</h2>
+                    <p class="text-primary-100 text-sm mt-1">Login to book or manage appointments</p>
+                </div>
+                <div class="p-8">
+                    <form id="patientLoginForm" onsubmit="handlePatientLogin(event)">
+                        <div id="phone-step">
+                            <label class="block text-sm font-medium text-slate-700 mb-2">Mobile Number</label>
+                            <div class="flex gap-2">
+                                <span class="inline-flex items-center px-4 rounded-lg border border-slate-300 bg-slate-50 text-slate-500 text-sm font-medium">
+                                    +91
+                                </span>
+                                <input type="tel" id="patientPhone" pattern="[0-9]{10}" placeholder="Enter 10 digit number" required class="flex-1 min-w-0 block w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-primary focus:border-primary outline-none transition">
+                            </div>
+                            <button type="button" onclick="showOTPStep()" class="w-full mt-6 bg-secondary text-white py-3 rounded-lg font-semibold hover:bg-slate-800 transition">Get OTP</button>
+                        </div>
+
+                        <div id="otp-step" class="hidden">
+                            <label class="block text-sm font-medium text-slate-700 mb-2">Enter OTP sent to your phone</label>
+                            <input type="text" id="patientOTP" placeholder="1234" class="block w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-primary focus:border-primary outline-none text-center tracking-widest text-lg font-bold transition">
+                            <button type="submit" class="w-full mt-6 bg-primary text-white py-3 rounded-lg font-semibold hover:bg-primary/90 transition shadow-lg shadow-primary/30">Verify & Login</button>
+                            <p class="text-center text-sm text-slate-500 mt-4 cursor-pointer hover:text-primary" onclick="resetPatientLogin()">Change Number</p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ========================================== -->
+        <!-- VIEW: PATIENT DASHBOARD                    -->
+        <!-- ========================================== -->
+        <section id="view-patient-dash" class="view-section min-h-[calc(100vh-80px)] bg-slate-50 pb-12">
+            <!-- Patient Header -->
+            <div class="bg-secondary text-white pb-24 pt-8">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-serif font-bold">Welcome, Patient</h2>
+                            <p class="text-slate-400 mt-1" id="patient-dash-phone">+91 XXXXX XXXXX</p>
+                        </div>
+                        <button onclick="logout()" class="text-white/70 hover:text-white flex items-center gap-2 px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 transition">
+                            <i class="ph ph-sign-out"></i> <span class="hidden sm:inline">Logout</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-16">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Book Appointment Card -->
+                    <div class="lg:col-span-1">
+                        <div class="bg-white rounded-2xl shadow-lg p-6 border border-slate-100 h-full">
+                            <h3 class="text-xl font-bold text-secondary mb-6 flex items-center gap-2"><i class="ph-fill ph-calendar-plus text-primary"></i> Book Appointment</h3>
+                            <form id="bookAptForm" onsubmit="handleBookAppointment(event)">
+                                <div class="space-y-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-slate-700 mb-1">Patient Name</label>
+                                        <input type="text" id="bookName" required class="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-primary focus:border-primary outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-slate-700 mb-1">Consultation Type</label>
+                                        <select id="bookType" class="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-primary focus:border-primary outline-none bg-white">
+                                            <option value="In-Person">In-Person Clinic Visit</option>
+                                            <option value="Teleconsultation">Video Teleconsultation</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-slate-700 mb-1">Date</label>
+                                        <input type="date" id="bookDate" required class="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-primary focus:border-primary outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-slate-700 mb-1">Preferred Time</label>
+                                        <select id="bookTime" class="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-primary focus:border-primary outline-none bg-white">
+                                            <option>10:00 AM</option>
+                                            <option>11:30 AM</option>
+                                            <option>02:00 PM</option>
+                                            <option>04:30 PM</option>
+                                        </select>
+                                    </div>
+                                    <button type="submit" class="w-full bg-primary text-white py-3 rounded-lg font-semibold hover:bg-primary/90 transition shadow-md mt-2">Confirm Booking</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Upcoming Appointments -->
+                    <div class="lg:col-span-2">
+                        <div class="bg-white rounded-2xl shadow-lg p-6 border border-slate-100">
+                            <h3 class="text-xl font-bold text-secondary mb-6 flex items-center gap-2"><i class="ph-fill ph-clock-counter-clockwise text-primary"></i> My Appointments</h3>
+                            
+                            <div id="patient-appointments-list" class="space-y-4">
+                                <!-- Dynamically populated. Placeholder for demo: -->
+                                <div class="p-4 border border-slate-100 rounded-xl bg-slate-50 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 hover:shadow-md transition">
+                                    <div class="flex items-start gap-4">
+                                        <div class="bg-primary/10 text-primary p-3 rounded-lg">
+                                            <i class="ph-fill ph-video-camera text-2xl"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-bold text-secondary">Teleconsultation</h4>
+                                            <p class="text-sm text-slate-500">Dr. Arvind Sharma</p>
+                                            <div class="flex items-center gap-2 mt-2 text-xs font-medium text-slate-600 bg-white px-2 py-1 rounded inline-block border border-slate-200">
+                                                <i class="ph ph-calendar-blank"></i> Tomorrow, 10:00 AM
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <button onclick="window.location.hash='#teleconference'" class="bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition shadow-sm w-full sm:w-auto">
+                                        Join Call
+                                    </button>
+                                </div>
+                                <!-- End placeholder -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ========================================== -->
+        <!-- VIEW: DOCTOR LOGIN                         -->
+        <!-- ========================================== -->
+        <section id="view-doctor-login" class="view-section min-h-[calc(100vh-80px)] bg-slate-900 flex items-center justify-center p-4 relative overflow-hidden">
+            <!-- Background Decoration -->
+            <div class="absolute top-0 left-0 w-full h-full overflow-hidden z-0">
+                <div class="absolute -top-24 -right-24 w-96 h-96 bg-primary rounded-full blur-[100px] opacity-20"></div>
+                <div class="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-slate-950 to-transparent"></div>
+            </div>
+
+            <div class="bg-slate-800/80 backdrop-blur-xl border border-slate-700 rounded-2xl shadow-2xl w-full max-w-md p-8 relative z-10">
+                <div class="text-center mb-8">
+                    <i class="ph-fill ph-shield-check text-5xl text-accent mb-4"></i>
+                    <h2 class="text-2xl font-serif font-bold text-white">Doctor Secure Login</h2>
+                    <p class="text-slate-400 text-sm mt-2">Authorized personnel only</p>
+                </div>
+                
+                <form onsubmit="handleDoctorLogin(event)" class="space-y-5">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-300 mb-1">Doctor ID / Username</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                                <i class="ph ph-user"></i>
+                            </div>
+                            <input type="text" id="docUsername" value="drsharma" required class="block w-full pl-10 pr-3 py-3 rounded-lg border border-slate-600 bg-slate-900/50 text-white focus:ring-accent focus:border-accent outline-none transition">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-300 mb-1">Password</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                                <i class="ph ph-lock-key"></i>
+                            </div>
+                            <input type="password" id="docPassword" value="password" required class="block w-full pl-10 pr-3 py-3 rounded-lg border border-slate-600 bg-slate-900/50 text-white focus:ring-accent focus:border-accent outline-none transition">
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full bg-accent hover:bg-sky-400 text-slate-900 py-3 rounded-lg font-bold transition shadow-lg mt-4">Access Dashboard</button>
+                    <p class="text-center text-xs text-slate-500 mt-4">Demo Credentials: drsharma / password</p>
+                </form>
+            </div>
+        </section>
+
+
+        <!-- ========================================== -->
+        <!-- VIEW: DOCTOR DASHBOARD                     -->
+        <!-- ========================================== -->
+        <section id="view-doctor-dash" class="view-section h-[calc(100vh-80px)] bg-slate-100 flex flex-col md:flex-row overflow-hidden">
+            
+            <!-- Sidebar -->
+            <aside class="w-full md:w-64 bg-secondary text-slate-300 flex-shrink-0 md:h-full flex flex-col shadow-lg z-10">
+                <div class="p-6 border-b border-slate-700 hidden md:block">
+                    <h3 class="font-bold text-white text-lg">Control Panel</h3>
+                    <p class="text-xs text-slate-400">Dr. Sharma's Workspace</p>
+                </div>
+                <nav class="flex-grow p-3 md:p-4 gap-2 md:gap-2 flex flex-row md:flex-col overflow-x-auto md:overflow-y-auto custom-scrollbar bg-slate-800 md:bg-transparent items-center md:items-stretch">
+                    <button class="flex items-center gap-2 px-4 py-2.5 bg-primary/20 text-white rounded-xl w-auto md:w-full text-left font-medium flex-shrink-0 whitespace-nowrap">
+                        <i class="ph-fill ph-calendar text-xl"></i> Schedule
+                    </button>
+                    <button onclick="window.location.hash='#teleconference'" class="flex items-center gap-2 px-4 py-2.5 hover:bg-slate-700 md:hover:bg-slate-800 rounded-xl w-auto md:w-full text-left font-medium transition flex-shrink-0 whitespace-nowrap">
+                        <i class="ph-fill ph-video-camera text-xl"></i> Teleconsult
+                    </button>
+                    <button onclick="openModal('addEventModal')" class="flex items-center gap-2 px-4 py-2.5 hover:bg-slate-700 md:hover:bg-slate-800 rounded-xl w-auto md:w-full text-left font-medium transition flex-shrink-0 whitespace-nowrap text-emerald-400">
+                        <i class="ph-fill ph-plus-circle text-xl"></i> Add Event
+                    </button>
+                    <!-- Mobile Logout Button -->
+                    <button onclick="logout()" class="flex md:hidden items-center gap-2 px-4 py-2.5 hover:bg-slate-700 rounded-xl w-auto text-left font-medium transition flex-shrink-0 whitespace-nowrap text-red-400 ml-auto border border-slate-700">
+                        <i class="ph ph-sign-out text-xl"></i> Logout
+                    </button>
+                </nav>
+                <div class="p-4 border-t border-slate-700 hidden md:block mt-auto">
+                    <button onclick="logout()" class="flex items-center gap-2 text-slate-400 hover:text-white transition w-full px-4 py-2">
+                        <i class="ph ph-sign-out"></i> Logout
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Main Dashboard Area -->
+            <div class="flex-1 min-w-0 p-4 md:p-8 flex flex-col h-full">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 md:mb-8 gap-4 flex-shrink-0">
+                    <div>
+                        <h2 class="text-2xl md:text-3xl font-bold text-secondary">Today's Schedule</h2>
+                        <p class="text-slate-500 text-sm sm:text-base" id="current-date-display"></p>
+                    </div>
+                    <div class="flex gap-2 sm:gap-3 flex-wrap">
+                        <div class="bg-white px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg border border-slate-200 shadow-sm flex items-center gap-2 text-sm sm:text-base">
+                            <span class="w-3 h-3 rounded-full bg-red-500 flex-shrink-0"></span> OT
+                        </div>
+                        <div class="bg-white px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg border border-slate-200 shadow-sm flex items-center gap-2 text-sm sm:text-base">
+                            <span class="w-3 h-3 rounded-full bg-primary flex-shrink-0"></span> Clinic
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Schedule List -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 flex flex-col flex-1 min-h-0">
+                    <div class="p-4 sm:p-6 border-b border-slate-100 flex justify-between items-center bg-slate-50 flex-shrink-0">
+                        <h3 class="font-bold text-base sm:text-lg text-secondary">Upcoming Events</h3>
+                        <button onclick="openModal('addEventModal')" class="text-sm bg-secondary text-white px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg shadow hover:bg-slate-800 transition block md:hidden">
+                            + Add
+                        </button>
+                    </div>
+                    <div class="divide-y divide-slate-100 overflow-y-auto custom-scrollbar flex-1" id="doctor-schedule-list">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- VIEW: TELECONFERENCE                       -->
+        <!-- ========================================== -->
+        <section id="view-teleconference" class="view-section h-[calc(100vh-80px)] bg-black relative flex flex-col">
+            <!-- Main Video Area (Doctor/Patient) -->
+            <div class="flex-grow relative bg-slate-900 overflow-hidden flex items-center justify-center">
+                <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=1200&q=80" alt="Remote Video" class="absolute inset-0 w-full h-full object-cover opacity-60">
+                <div class="absolute inset-0 bg-gradient-to-b from-transparent to-black/70"></div>
+                
+                <!-- Status Overlay -->
+                <div class="absolute top-6 left-6 flex items-center gap-3">
+                    <span class="animate-pulse w-3 h-3 bg-red-500 rounded-full"></span>
+                    <span class="text-white font-medium bg-black/50 px-3 py-1 rounded-full backdrop-blur-sm text-sm">00:14:32</span>
+                </div>
+                
+                <!-- Participant Name -->
+                <div class="absolute bottom-6 left-6">
+                    <h3 class="text-white font-bold text-xl drop-shadow-md" id="tele-remote-name">Patient View</h3>
+                </div>
+
+                <!-- Self Video (Inset) -->
+                <div class="absolute top-6 right-6 w-32 md:w-48 aspect-[3/4] md:aspect-video bg-slate-800 rounded-xl overflow-hidden shadow-2xl border-2 border-white/20 z-10">
+                    <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=400&q=80" alt="Self Video" class="w-full h-full object-cover">
+                </div>
+            </div>
+
+            <!-- Controls Bar -->
+            <div class="h-24 bg-slate-900 flex items-center justify-center gap-4 md:gap-8 px-4 border-t border-slate-800">
+                <button id="btn-mic" onclick="toggleTeleControl('mic')" class="w-14 h-14 rounded-full bg-slate-700 hover:bg-slate-600 text-white flex items-center justify-center transition shadow-lg text-xl">
+                    <i class="ph-fill ph-microphone"></i>
+                </button>
+                <button id="btn-cam" onclick="toggleTeleControl('cam')" class="w-14 h-14 rounded-full bg-slate-700 hover:bg-slate-600 text-white flex items-center justify-center transition shadow-lg text-xl">
+                    <i class="ph-fill ph-video-camera"></i>
+                </button>
+                <button onclick="window.history.back()" class="w-16 h-16 rounded-full bg-red-500 hover:bg-red-600 text-white flex items-center justify-center transition shadow-lg text-2xl transform hover:scale-105">
+                    <i class="ph-fill ph-phone-disconnect"></i>
+                </button>
+                <button class="w-14 h-14 rounded-full bg-slate-700 hover:bg-slate-600 text-white flex items-center justify-center transition shadow-lg text-xl hidden md:flex">
+                    <i class="ph-fill ph-chat-circle-dots"></i>
+                </button>
+                <button class="w-14 h-14 rounded-full bg-slate-700 hover:bg-slate-600 text-white flex items-center justify-center transition shadow-lg text-xl hidden md:flex">
+                    <i class="ph-fill ph-screencast"></i>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modals & Overlays -->
+    
+    <!-- Add Event Modal (Doctor) -->
+    <div id="addEventModal" class="fixed inset-0 bg-secondary/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden transform transition-all">
+            <div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center bg-slate-50">
+                <h3 class="font-bold text-lg text-secondary">Add Calendar Event</h3>
+                <button onclick="closeModal('addEventModal')" class="text-slate-400 hover:text-slate-700"><i class="ph ph-x text-xl"></i></button>
+            </div>
+            <div class="p-6">
+                <form onsubmit="handleAddEvent(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Event Type</label>
+                        <select id="eventType" class="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-primary focus:border-primary outline-none bg-white">
+                            <option value="OT">Operation Theater (OT)</option>
+                            <option value="Clinic">Clinic Appointment</option>
+                            <option value="Meeting">Meeting / Academic</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Title / Patient Name</label>
+                        <input type="text" id="eventTitle" required class="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-primary focus:border-primary outline-none">
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Date</label>
+                            <input type="date" id="eventDate" required class="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-primary focus:border-primary outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Time</label>
+                            <input type="time" id="eventTime" required class="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-primary focus:border-primary outline-none">
+                        </div>
+                    </div>
+                    <div class="pt-4 flex justify-end gap-3 border-t border-slate-100 mt-6">
+                        <button type="button" onclick="closeModal('addEventModal')" class="px-4 py-2 text-slate-600 hover:bg-slate-100 rounded-lg transition font-medium">Cancel</button>
+                        <button type="submit" class="px-6 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition shadow-md font-medium">Save Event</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed bottom-4 right-4 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Application Script -->
+    <script>
+        // --- State Management ---
+        const state = {
+            currentUser: null, // null | { role: 'patient', phone: '...' } | { role: 'doctor' }
+            schedule: [
+                { id: 1, type: 'OT', title: 'Aneurysm Clipping - Patient: R. Gupta', date: getTodayDate(), time: '08:00 AM', status: 'Scheduled' },
+                { id: 2, type: 'Clinic', title: 'Post-op Review - Patient: S. Mehta', date: getTodayDate(), time: '02:30 PM', status: 'Confirmed' },
+                { id: 3, type: 'Meeting', title: 'Department Morbidity Sync', date: getTomorrowDate(), time: '11:00 AM', status: 'Scheduled' },
+                { id: 4, type: 'Clinic', title: 'New Consultation - Patient: V. Sharma', date: getTodayDate(), time: '04:00 PM', status: 'Scheduled' },
+                { id: 5, type: 'Meeting', title: 'Board Meeting', date: getTodayDate(), time: '05:30 PM', status: 'Scheduled' },
+                { id: 6, type: 'OT', title: 'Spinal Fusion - Patient: K. Patel', date: getTomorrowDate(), time: '09:00 AM', status: 'Scheduled' }
+            ],
+            patientAppointments: []
+        };
+
+        // Date Helpers
+        function getTodayDate() { const d = new Date(); return d.toISOString().split('T')[0]; }
+        function getTomorrowDate() { const d = new Date(); d.setDate(d.getDate() + 1); return d.toISOString().split('T')[0]; }
+        function formatDateDisplay(dateStr) {
+            const options = { weekday: 'short', month: 'short', day: 'numeric' };
+            return new Date(dateStr).toLocaleDateString('en-US', options);
+        }
+
+        // --- Initialization ---
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('current-date-display').textContent = new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+            
+            // Set min dates for inputs
+            const today = getTodayDate();
+            if(document.getElementById('bookDate')) document.getElementById('bookDate').min = today;
+            if(document.getElementById('eventDate')) document.getElementById('eventDate').min = today;
+
+            // Handle initial route
+            handleRoute();
+            window.addEventListener('hashchange', handleRoute);
+
+            // Mobile menu toggle
+            document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+                const menu = document.getElementById('mobile-menu');
+                menu.classList.toggle('hidden');
+            });
+            // Close mobile menu on link click
+            document.querySelectorAll('#mobile-menu a').forEach(link => {
+                link.addEventListener('click', () => document.getElementById('mobile-menu').classList.add('hidden'));
+            });
+        });
+
+        // --- Routing System ---
+        function handleRoute() {
+            const hash = window.location.hash || '#home';
+            const views = document.querySelectorAll('.view-section');
+            
+            // Access control logic
+            if (hash === '#doctor-dash' && (!state.currentUser || state.currentUser.role !== 'doctor')) {
+                showToast('Unauthorized. Please login.', 'error');
+                window.location.hash = '#doctor-login';
+                return;
+            }
+            if (hash === '#patient-dash' && (!state.currentUser || state.currentUser.role !== 'patient')) {
+                showToast('Please login to access patient portal.', 'error');
+                window.location.hash = '#patient-login';
+                return;
+            }
+
+            // Hide all views
+            views.forEach(v => {
+                v.classList.remove('active');
+                setTimeout(() => v.style.display = 'none', 50); // slight delay for fade out
+            });
+
+            // Show target view
+            const targetView = document.getElementById(`view-${hash.substring(1)}`);
+            if (targetView) {
+                setTimeout(() => {
+                    targetView.style.display = '';
+                    // trigger reflow
+                    void targetView.offsetWidth; 
+                    targetView.classList.add('active');
+                }, 50);
+            } else {
+                // fallback to home
+                document.getElementById('view-home').style.display = '';
+                setTimeout(() => document.getElementById('view-home').classList.add('active'), 50);
+            }
+
+            // View-specific initialization
+            if (hash === '#doctor-dash') renderDoctorSchedule();
+            if (hash === '#patient-dash') renderPatientAppointments();
+            if (hash === '#teleconference') setupTeleconference();
+
+            window.scrollTo(0, 0);
+        }
+
+        // --- Toast Notification System ---
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            const bg = type === 'error' ? 'bg-red-500' : 'bg-secondary';
+            const icon = type === 'error' ? 'ph-warning-circle' : 'ph-check-circle';
+            
+            toast.className = `${bg} text-white px-6 py-3 rounded-xl shadow-2xl flex items-center gap-3 transform translate-y-10 opacity-0 transition-all duration-300 pointer-events-auto border border-white/10`;
+            toast.innerHTML = `<i class="ph-fill ${icon} text-xl"></i> <span class="font-medium">${message}</span>`;
+            
+            container.appendChild(toast);
+            
+            // Animate in
+            setTimeout(() => {
+                toast.classList.remove('translate-y-10', 'opacity-0');
+            }, 10);
+
+            // Animate out and remove
+            setTimeout(() => {
+                toast.classList.add('translate-y-10', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // --- Modal System ---
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.remove('hidden');
+            // reset form if any
+            const form = modal.querySelector('form');
+            if(form) form.reset();
+            if(document.getElementById('eventDate')) document.getElementById('eventDate').value = getTodayDate();
+        }
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        // --- Authentication ---
+        // Patient Flow
+        function showOTPStep() {
+            const phone = document.getElementById('patientPhone').value;
+            if(phone.length !== 10) {
+                showToast('Please enter a valid 10-digit number', 'error');
+                return;
+            }
+            document.getElementById('phone-step').classList.add('hidden');
+            document.getElementById('otp-step').classList.remove('hidden');
+            showToast('OTP sent successfully (Demo: enter any 4 digits)');
+        }
+
+        function resetPatientLogin() {
+            document.getElementById('phone-step').classList.remove('hidden');
+            document.getElementById('otp-step').classList.add('hidden');
+            document.getElementById('patientOTP').value = '';
+        }
+
+        function handlePatientLogin(e) {
+            e.preventDefault();
+            const otp = document.getElementById('patientOTP').value;
+            const phone = document.getElementById('patientPhone').value;
+            
+            if(otp.length < 4) {
+                showToast('Please enter a valid OTP', 'error');
+                return;
+            }
+
+            // Simulate successful login
+            state.currentUser = { role: 'patient', phone: `+91 ${phone.substring(0,5)} ${phone.substring(5)}` };
+            document.getElementById('patient-dash-phone').textContent = state.currentUser.phone;
+            
+            showToast('Login successful!');
+            window.location.hash = '#patient-dash';
+            resetPatientLogin();
+        }
+
+        // Doctor Flow
+        function handleDoctorLogin(e) {
+            e.preventDefault();
+            const user = document.getElementById('docUsername').value;
+            const pass = document.getElementById('docPassword').value;
+
+            if(user === 'drsharma' && pass === 'password') {
+                state.currentUser = { role: 'doctor' };
+                showToast('Welcome back, Dr. Sharma');
+                window.location.hash = '#doctor-dash';
+            } else {
+                showToast('Invalid credentials', 'error');
+            }
+        }
+
+        function logout() {
+            state.currentUser = null;
+            showToast('Logged out successfully');
+            window.location.hash = '#home';
+        }
+
+        // --- Doctor Dashboard Logic ---
+        function renderDoctorSchedule() {
+            const list = document.getElementById('doctor-schedule-list');
+            list.innerHTML = '';
+
+            // Sort by date then time (simple string comparison works for ISO dates/standard times roughly)
+            const sorted = [...state.schedule].sort((a, b) => a.date.localeCompare(b.date));
+
+            if (sorted.length === 0) {
+                list.innerHTML = '<div class="p-8 text-center text-slate-500">No events scheduled.</div>';
+                return;
+            }
+
+            sorted.forEach(item => {
+                let iconStr = '', colorClass = '', bgClass = '';
+                if(item.type === 'OT') {
+                    iconStr = 'ph-heartbeat'; colorClass = 'text-red-500'; bgClass = 'bg-red-50 border-red-100';
+                } else if(item.type === 'Clinic') {
+                    iconStr = 'ph-stethoscope'; colorClass = 'text-primary'; bgClass = 'bg-sky-50 border-sky-100';
+                } else {
+                    iconStr = 'ph-users'; colorClass = 'text-amber-500'; bgClass = 'bg-amber-50 border-amber-100';
+                }
+
+                const dateStr = item.date === getTodayDate() ? 'Today' : formatDateDisplay(item.date);
+
+                const div = document.createElement('div');
+                div.className = 'p-4 sm:p-5 hover:bg-slate-50 transition flex flex-col sm:flex-row gap-3 sm:gap-4 justify-between group';
+                div.innerHTML = `
+                    <div class="flex items-start gap-3 sm:gap-4 w-full">
+                        <div class="p-3 rounded-xl border ${bgClass} ${colorClass} flex-shrink-0 mt-1 sm:mt-0">
+                            <i class="ph-fill ${iconStr} text-2xl"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center gap-2 mb-1 flex-wrap">
+                                <span class="text-xs font-bold uppercase tracking-wider ${colorClass}">${item.type}</span>
+                                <span class="text-xs text-slate-400">&bull;</span>
+                                <span class="text-xs font-medium text-slate-500"><i class="ph ph-calendar-blank"></i> ${dateStr} at ${item.time}</span>
+                            </div>
+                            <h4 class="font-bold text-secondary text-base sm:text-lg leading-tight">${item.title}</h4>
+                        </div>
+                    </div>
+                    <div class="flex gap-2 w-full sm:w-auto mt-2 sm:mt-0 justify-end sm:items-center flex-shrink-0 pl-14 sm:pl-0">
+                        ${item.type === 'Clinic' ? `<button onclick="window.location.hash='#teleconference'" class="flex-1 sm:flex-none px-4 py-2 bg-slate-100 hover:bg-primary hover:text-white text-slate-600 rounded-lg text-sm font-medium transition whitespace-nowrap flex items-center justify-center gap-2"><i class="ph ph-video-camera"></i> Join</button>` : ''}
+                        <button onclick="deleteEvent(${item.id})" class="px-4 py-2 bg-slate-100 hover:bg-red-500 hover:text-white text-slate-400 rounded-lg text-sm transition flex items-center justify-center"><i class="ph ph-trash text-lg"></i></button>
+                    </div>
+                `;
+                list.appendChild(div);
+            });
+        }
+
+        function handleAddEvent(e) {
+            e.preventDefault();
+            const newEvent = {
+                id: Date.now(),
+                type: document.getElementById('eventType').value,
+                title: document.getElementById('eventTitle').value,
+                date: document.getElementById('eventDate').value,
+                time: document.getElementById('eventTime').value,
+                status: 'Scheduled'
+            };
+            
+            // format time to AM/PM roughly for display consistency
+            let [h, m] = newEvent.time.split(':');
+            let ampm = h >= 12 ? 'PM' : 'AM';
+            h = h % 12 || 12;
+            newEvent.time = `${h}:${m} ${ampm}`;
+
+            state.schedule.push(newEvent);
+            closeModal('addEventModal');
+            showToast('Event added to schedule');
+            renderDoctorSchedule();
+        }
+
+        function deleteEvent(id) {
+            state.schedule = state.schedule.filter(s => s.id !== id);
+            renderDoctorSchedule();
+            showToast('Event removed');
+        }
+
+        // --- Patient Dashboard Logic ---
+        function handleBookAppointment(e) {
+            e.preventDefault();
+            const newApt = {
+                id: Date.now(),
+                name: document.getElementById('bookName').value,
+                type: document.getElementById('bookType').value,
+                date: document.getElementById('bookDate').value,
+                time: document.getElementById('bookTime').value
+            };
+            
+            state.patientAppointments.push(newApt);
+            
+            // Add to doctor's schedule automatically for demo purposes
+            state.schedule.push({
+                id: Date.now() + 1,
+                type: 'Clinic',
+                title: `${newApt.type} - Patient: ${newApt.name}`,
+                date: newApt.date,
+                time: newApt.time,
+                status: 'Scheduled'
+            });
+
+            e.target.reset();
+            document.getElementById('bookDate').value = getTodayDate();
+            showToast('Appointment booked successfully!');
+            renderPatientAppointments();
+        }
+
+        function renderPatientAppointments() {
+            const list = document.getElementById('patient-appointments-list');
+            list.innerHTML = '';
+
+            if (state.patientAppointments.length === 0) {
+                list.innerHTML = '<div class="p-6 text-center text-slate-500 bg-white rounded-xl border border-slate-100">No appointments booked yet.</div>';
+                return;
+            }
+
+            state.patientAppointments.sort((a,b) => a.date.localeCompare(b.date)).forEach(apt => {
+                const isTele = apt.type === 'Teleconsultation';
+                const dateStr = apt.date === getTodayDate() ? 'Today' : formatDateDisplay(apt.date);
+                
+                const div = document.createElement('div');
+                div.className = 'p-4 border border-slate-100 rounded-xl bg-slate-50 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 hover:shadow-md transition';
+                div.innerHTML = `
+                    <div class="flex items-start gap-4">
+                        <div class="bg-primary/10 text-primary p-3 rounded-lg">
+                            <i class="ph-fill ${isTele ? 'ph-video-camera' : 'ph-hospital'} text-2xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-secondary">${apt.type}</h4>
+                            <p class="text-sm text-slate-500">Dr. Arvind Sharma</p>
+                            <div class="flex items-center gap-2 mt-2 text-xs font-medium text-slate-600 bg-white px-2 py-1 rounded inline-block border border-slate-200">
+                                <i class="ph ph-calendar-blank"></i> ${dateStr}, ${apt.time}
+                            </div>
+                        </div>
+                    </div>
+                    ${isTele ? `<button onclick="window.location.hash='#teleconference'" class="bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition shadow-sm w-full sm:w-auto flex items-center justify-center gap-2"><i class="ph ph-video-camera"></i> Join Call</button>` : `<span class="px-4 py-2 bg-slate-200 text-slate-600 rounded-lg text-sm font-medium w-full sm:w-auto text-center">Confirmed</span>`}
+                `;
+                list.appendChild(div);
+            });
+        }
+
+        // --- Teleconference UI Logic ---
+        function setupTeleconference() {
+            // Set dynamic text based on who is joining
+            const nameLabel = document.getElementById('tele-remote-name');
+            if(state.currentUser?.role === 'doctor') {
+                nameLabel.textContent = "Connecting to Patient...";
+                setTimeout(() => nameLabel.textContent = "Patient Session", 2000);
+            } else {
+                nameLabel.textContent = "Connecting to Dr. Sharma...";
+                setTimeout(() => nameLabel.textContent = "Dr. Arvind Sharma", 2000);
+            }
+        }
+
+        function toggleTeleControl(type) {
+            const btn = document.getElementById(`btn-${type}`);
+            const isOff = btn.classList.contains('bg-red-500');
+            
+            if(isOff) {
+                btn.classList.remove('bg-red-500', 'hover:bg-red-600');
+                btn.classList.add('bg-slate-700', 'hover:bg-slate-600');
+                if(type==='mic') btn.innerHTML = '<i class="ph-fill ph-microphone"></i>';
+                if(type==='cam') btn.innerHTML = '<i class="ph-fill ph-video-camera"></i>';
+                showToast(`${type === 'mic' ? 'Microphone' : 'Camera'} enabled`);
+            } else {
+                btn.classList.remove('bg-slate-700', 'hover:bg-slate-600');
+                btn.classList.add('bg-red-500', 'hover:bg-red-600');
+                if(type==='mic') btn.innerHTML = '<i class="ph-fill ph-microphone-slash"></i>';
+                if(type==='cam') btn.innerHTML = '<i class="ph-fill ph-video-camera-slash"></i>';
+                showToast(`${type === 'mic' ? 'Microphone' : 'Camera'} muted`, 'error');
+            }
+        }
+
+    </script>
+</body>
+</html>
